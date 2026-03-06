@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>بحبك يا نور عيني 💖</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      color: #ff69b4;
+      font-size: 2.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 1s;
+    }
+    #loading.hidden { opacity: 0; pointer-events: none; }
+
+    #passwordPage {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      transition: opacity 0.8s;
+    }
+    #passwordPage.hidden { opacity: 0; pointer-events: none; }
+    input, button {
+      padding: 18px;
+      font-size: 1.6rem;
+      border-radius: 12px;
+      border: 3px solid #ff69b4;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      width: 85%;
+      max-width: 340px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    button { background: #ff69b4; border: none; cursor: pointer; box-shadow: 0 6px 20px rgba(255,105,180,0.5); }
+    button:hover { background: #ff1493; transform: scale(1.05); }
+
+    .story-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 40px 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .story-img {
+      width: 90%;
+      max-width: 380px;
+      border-radius: 24px;
+      border: 5px solid rgba(255,105,180,0.6);
+      box-shadow: 0 0 40px rgba(255,105,180,0.5);
+      margin: 20px auto;
+    }
+    .story-text {
+      font-size: 2.2rem;
+      line-height: 1.5;
+      margin: 20px 0;
+      text-shadow: 0 0 15px #000;
+      color: #ffb6c1;
+    }
+    .big-heart { font-size: 5rem; margin: 15px 0; }
+    .hearts { position: fixed; inset: 0; pointer-events: none; z-index: -1; }
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float 10s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-15vh) rotate(720deg); }
+    }
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.6);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      font-size: 1.1rem;
+      color: #ff69b4;
+    }
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      margin-left: 10px;
+      border: 2px solid #ff69b4;
+    }
+    .progress {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,0.3);
+      margin: 0 15px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ff69b4;
+      animation: progress 8s linear forwards infinite;
+    }
+    @keyframes progress { 0% { width: 0%; } 100% { width: 100%; } }
+  </style>
+</head>
+<body>
+
+<div id="loading">ثواني يروحي معلش... ❤️</div>
+
+<div id="passwordPage">
+  <h1 style="color:#ff69b4; margin-bottom:40px;">جاهزة؟ جاوبي 💕</h1>
+  <input type="password" id="passInput" placeholder="الباسوورد يا قلبي" />
+  <button onclick="checkPass()">يلا افتحي 💖</button>
+  <p id="error" style="color:#ff4d4d; margin-top:20px; font-size:1.4rem;"></p>
+</div>
+
+<div id="main" class="hidden">
+
+  <audio id="music" loop autoplay>
+    <source src="song/WhatsApp Audio 2026-03-05 at 3.40.21 PM.mpeg" type="audio/mpeg">
+    <!-- الأغنية: قمرين - عمرو دياب -->
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="hearts" id="hearts"></div>
+
+  <!-- صفحة 1 - زي أول صورة (الإيدين مع بعض) -->
+  <div class="story-page">
+    <div class="big-heart">💞</div>
+    <img src="photos/iiiiiiiiiiiiiiiiiiiiiiii1.jpeg" class="story-img" alt="">
+    <div class="story-text">
+      بحبك 💖<br>
+      يوم ما عرفنا بعض كان بداية حياتي<br>
+      ولادتي تاني معاكي ❤️
+    </div>
+  </div>
+
+  <!-- صفحة 2 - الكروت -->
+  <div class="story-page">
+    <div class="story-text" style="font-size:2.8rem; margin-bottom:40px;">
+      دوسي على الكروت يا روحي 😏❤️
+    </div>
+    <div style="display:flex; gap:30px; flex-wrap:wrap; justify-content:center;">
+      <div style="width:160px; height:220px; background:linear-gradient(#ff69b4,#ff1493); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:1.8rem; cursor:pointer;" onclick="this.innerHTML='بحبك أكتر من الكون كله 💕'; this.style.background='linear-gradient(#8a2be2,#4b0082)';">
+        كارت ١
+      </div>
+      <div style="width:160px; height:220px; background:linear-gradient(#ff69b4,#ff1493); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:1.8rem; cursor:pointer;" onclick="this.innerHTML='انتي نور عيني وعمري 💖'; this.style.background='linear-gradient(#8a2be2,#4b0082)';">
+        كارت ٢
+      </div>
+      <!-- أضف كارت 3 و4 لو عايز -->
+    </div>
+  </div>
+
+  <!-- صفحة 3 - صورة مع نص كبير -->
+  <div class="story-page">
+    <img src="photos/oooooooooooooo1.jpeg" class="story-img">
+    <div class="story-text">
+      بحبك يا نور عيني<br>
+      يا أجمل حاجة في حياتي 🌹❤️
+    </div>
+  </div>
+
+  <!-- صفحة 4 - مثال آخر -->
+  <div class="story-page">
+    <div class="story-text" style="font-size:2.5rem;">
+      القمر وانا ❤️😍<br>
+      معاكي مبسوط طول العمر
+    </div>
+    <img src="photos/llllllllllllllllll1.jpeg" class="story-img">
+  </div>
+
+  <!-- أضف صفحات أكتر هنا -->
+
+  <div class="footer-bar">
+    <img src="photos/ححححححححححححححححححححح.jpeg" class="avatar">
+    <span>اغنيتنا ❤️</span>
+    <div class="progress"><div class="progress-fill"></div></div>
+    <span>الآن تشغيل...</span>
+  </div>
+</div>
+
+<script>
+setTimeout(() => document.getElementById('loading').classList.add('hidden'), 3000);
+
+function checkPass() {
+  if (document.getElementById('passInput').value.trim() === 'love') {  // غير الباسوورد لو عايز
+    document.getElementById('passwordPage').classList.add('hidden');
+    document.getElementById('main').classList.remove('hidden');
+    document.getElementById('music').play().catch(()=>{});
+  } else {
+    document.getElementById('error').innerText = 'غلط يا قلبي، جربي تاني 😏';
+  }
+}
+
+// قلوب طايرة
+function createHeart() {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.innerHTML = '❤️';
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.animationDuration = (Math.random() * 6 + 7) + 's';
+  document.getElementById('hearts').appendChild(h);
+  setTimeout(() => h.remove(), 15000);
+}
+setInterval(createHeart, 400);
+</script>
+</body>
+</html>
